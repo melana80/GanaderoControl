@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "GanaderoControl (Android)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--dart-define-from-file=supabase.local.json"
+      ]
+    },
+    {
+      "name": "GanaderoControl (Chrome)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--dart-define-from-file=supabase.local.json"
+      ]
+    },
+    {
+      "name": "GanaderoControl (Windows)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--dart-define-from-file=supabase.local.json"
+      ]
+    }
+  ]
+}

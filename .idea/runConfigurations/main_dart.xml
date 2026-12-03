@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="main.dart" type="FlutterRunConfigurationType" factoryName="Flutter">
+    <option name="filePath" value="$PROJECT_DIR$/lib/main.dart" />
+    <option name="workingDirectory" value="$PROJECT_DIR$" />
+    <option name="additionalArgs" value="--dart-define-from-file=supabase.local.json" />
+    <method />
+  </configuration>
+</component>
