@@ -61,6 +61,12 @@ supabase.supabase_flutter: INFO: ***** Supabase init completed *****
 3. La configuración `.vscode/launch.json` pasa `--dart-define-from-file=supabase.local.json`
 4. Selecciona el dispositivo Android o Chrome y pulsa **F5**
 
+Para crear el APK que instalarás en otros dispositivos, abre la paleta de
+comandos de VS Code, ejecuta **Tasks: Run Task** y selecciona
+**Build Android APK (release, Supabase config)**. El archivo resultante está en
+`build/app/outputs/flutter-apk/app-release.apk`. La configuración se incorpora
+durante la compilación; no copies `supabase.local.json` al dispositivo.
+
 En Android Studio, usa la configuración Flutter **main.dart**, que también pasa
 el archivo local.
 
@@ -219,7 +225,8 @@ explícita; nunca contra PRODUCCIÓN. Consulta
 
 | Problema | Solución |
 |----------|----------|
-| `Configura SUPABASE_URL con HTTPS` | Usa el perfil **Ganadero Control** de VS Code o ejecuta con `--dart-define-from-file=supabase.local.json`; confirma que el archivo existe y contiene una URL HTTPS válida. |
+| `SUPABASE_URL no está definida en esta compilación` | Compila con el perfil **Ganadero Control** o la tarea **Build Android APK (release, Supabase config)**; si usas la terminal, añade `--dart-define-from-file=supabase.local.json`. Una app ya instalada debe volver a compilarse e instalarse. |
+| `Configura SUPABASE_URL con HTTPS` | Confirma que `supabase.local.json` existe al compilar y contiene la URL HTTPS del proyecto Supabase. No uses `localhost` para conectarte desde otro dispositivo. |
 | Se queda cargando más de 12 segundos | Revisa la conexión y la salida de depuración. La app muestra un aviso mientras espera la inicialización de Supabase. |
 | No permite iniciar sesión | Confirma que la cuenta pertenece al proyecto seleccionado y revisa el mensaje de Auth. No guardes ni compartas contraseñas en logs o comandos. |
 | Error de tabla o de RLS | El esquema y las políticas remotas no están confirmados como instalados. No intentes corregirlo con escrituras ni ejecutes la migración sin completar el preflight y recibir autorización. |

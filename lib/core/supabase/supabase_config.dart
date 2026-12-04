@@ -11,6 +11,13 @@ class SupabaseConfig {
   );
 
   static void validate() {
+    if (url.isEmpty) {
+      throw StateError(
+        'SUPABASE_URL no está definida en esta compilación. '
+        'Compila con --dart-define-from-file=supabase.local.json.',
+      );
+    }
+
     if (!isUrlAllowed(url, allowLocalHttp: kDebugMode)) {
       throw StateError(
         'Configura SUPABASE_URL con HTTPS. HTTP solo se permite para loopback en debug.',
