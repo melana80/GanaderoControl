@@ -48,15 +48,18 @@ List<DayEntry> last7Days() {
 
 String money(double v) {
   final negative = v < 0;
-  final abs = v.abs().round().toString();
+  final fixed = v.abs().toStringAsFixed(2);
+  final parts = fixed.split('.');
+  final integer = parts[0];
   final buffer = StringBuffer();
-  for (var i = 0; i < abs.length; i++) {
-    if (i > 0 && (abs.length - i) % 3 == 0) {
+  for (var i = 0; i < integer.length; i++) {
+    if (i > 0 && (integer.length - i) % 3 == 0) {
       buffer.write('.');
     }
-    buffer.write(abs[i]);
+    buffer.write(integer[i]);
   }
-  return '${negative ? '-' : ''}\$${buffer.toString()}';
+  final cents = parts[1] == '00' ? '' : ',${parts[1]}';
+  return '${negative ? '-' : ''}\$${buffer.toString()}$cents';
 }
 
 String oneDecimal(double v) => v.toStringAsFixed(1);

@@ -159,8 +159,8 @@ remoto no está confirmada.
   `current_user_finca_id()`.
 - La migración define acceso limitado para `authenticated` y un bucket privado
   `animal-photos` con políticas por finca/animal.
-- Estos controles remotos aún no están verificados; consulta
-  [`supabase/README.md`](supabase/README.md) antes de cualquier prueba.
+- Las tablas y RLS se instalaron en el proyecto de pruebas puebas; la prueba de aislamiento entre dos cuentas está pendiente.
+- El bucket y las políticas de fotos están pendientes. Ver [supabase/README.md](supabase/README.md).
 
 ### Trigger Auth
 La migración define `on_auth_user_created` para que, al registrarse un usuario
@@ -172,22 +172,9 @@ en Auth, cree:
 
 ## Migraciones
 
-Al 3 de diciembre de 2026, la migración inicial
-`supabase/migrations/20261202195000_initial_schema.sql` **no está confirmada
-como aplicada**. El preflight del proyecto GanaderoControl de PRODUCCIÓN sigue
-incompleto y la migración permanece congelada. No la ejecutes, no uses
-`supabase db push` y no crees cuentas de prueba en producción sin completar
-las comprobaciones de solo lectura y recibir autorización expresa.
+El esquema base está en `supabase/migrations/20261202195000_initial_schema_public_only.sql`; configura tablas, relaciones, funciones, triggers, permisos y RLS. El almacenamiento privado de fotografías está separado en `supabase/migrations/20261206144000_animal_photo_storage.sql`.
 
-El SHA-256 esperado del archivo congelado es
-`5C8E4A0270813662CD56C8B4C757D41D2AD40014E0678E917B0A9615FB694920`.
-Para el estado, el alcance y las comprobaciones pendientes, consulta
-[`supabase/README.md`](supabase/README.md).
-
-Para cambios futuros, crea una migración nueva y valídala en un entorno de
-pruebas autorizado. No alteres esta migración inicial ni la apliques en
-producción sin aprobación explícita.
-
+La migración base se aplicó en el proyecto Supabase de pruebas vacío `puebas`. No se modificó el proyecto `GanaderoControl` de producción. Para publicar cambios, aplica las migraciones en un proyecto de desarrollo y ejecuta las pruebas RLS con dos cuentas descartables. Consulta [`supabase/README.md`](supabase/README.md) para configuración y comprobaciones.
 ---
 
 ## Comandos Útiles

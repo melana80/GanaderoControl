@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganadero_control/core/supabase/secure_session_storage.dart';
 import 'package:ganadero_control/controllers/auth_controller.dart';
 import 'package:ganadero_control/controllers/ui_event.dart';
 import 'package:ganadero_control/data/repositories/auth_repository.dart';
@@ -11,9 +12,34 @@ import 'package:ganadero_control/domain/usecases.dart';
 import 'package:ganadero_control/models/finca.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+class _MemorySecureKeyValueStore implements SecureKeyValueStore {
+  final values = <String, String>{};
+
+  @override
+  Future<bool> containsKey(String key) async => values.containsKey(key);
+
+  @override
+  Future<void> delete(String key) async {
+    values.remove(key);
+  }
+
+  @override
+  Future<String?> read(String key) async => values[key];
+
+  @override
+  Future<void> write(String key, String value) async {
+    values[key] = value;
+  }
+}
+
 class _FakeAuthRepository implements AuthRepository {
   bool signupHasSession = false;
   AuthFailure? failure;
+  bool signOutCalled = false;
+  String? signupEmail;
+  String? signupPassword;
+  String? signupFullName;
+  String? signupFarmName;
 
   @override
   bool get isAuthenticated => false;
@@ -34,11 +60,16 @@ class _FakeAuthRepository implements AuthRepository {
     required String farmName,
   }) async {
     if (failure case final error?) throw error;
+    signupEmail = email;
+    signupPassword = password;
+    signupFullName = fullName;
+    signupFarmName = farmName;
     return signupHasSession;
   }
 
   @override
   Future<void> signOut() async {
+    signOutCalled = true;
     if (failure case final error?) throw error;
   }
 }
@@ -109,6 +140,37 @@ void main() {
       expect(controller.notice, contains('confirm'));
     });
 
+    test('envía todos los campos de registro al repositorio', () async {
+      final repository = _FakeAuthRepository()..signupHasSession = true;
+      final controller = AuthController(repository);
+
+      final hasSession = await controller.signUp(
+        email: 'prueba@example.test',
+        password: 'clave-segura',
+        fullName: 'Persona de prueba',
+        farmName: 'Finca de prueba',
+      );
+
+      expect(hasSession, isTrue);
+      expect(repository.signupEmail, 'prueba@example.test');
+      expect(repository.signupPassword, 'clave-segura');
+      expect(repository.signupFullName, 'Persona de prueba');
+      expect(repository.signupFarmName, 'Finca de prueba');
+      expect(controller.isLoading, isFalse);
+      expect(controller.errorMessage, isNull);
+    });
+
+    test('envía la solicitud de cierre de sesión al repositorio', () async {
+      final repository = _FakeAuthRepository();
+      final controller = AuthController(repository);
+
+      await controller.signOut();
+
+      expect(repository.signOutCalled, isTrue);
+      expect(controller.isLoading, isFalse);
+      expect(controller.errorMessage, isNull);
+    });
+
     test('muestra errores de Auth y libera el estado de carga', () async {
       final repository = _FakeAuthRepository()
         ..failure = const AuthFailure('Credenciales incorrectas');
@@ -122,6 +184,21 @@ void main() {
       expect(signedIn, isFalse);
       expect(controller.errorMessage, 'Credenciales incorrectas');
       expect(controller.isLoading, isFalse);
+    });
+  });
+
+  group('SecureSupabaseLocalStorage', () {
+    test('persists and restores a session through secure storage', () async {
+      final storage = SecureSupabaseLocalStorage(_MemorySecureKeyValueStore());
+
+      expect(await storage.hasAccessToken(), isFalse);
+      await storage.persistSession('sample-session');
+
+      expect(await storage.hasAccessToken(), isTrue);
+      expect(await storage.accessToken(), 'sample-session');
+      await storage.removePersistedSession();
+      expect(await storage.hasAccessToken(), isFalse);
+      expect(await storage.accessToken(), isNull);
     });
   });
 

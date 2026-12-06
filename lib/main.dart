@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
+import 'core/supabase/secure_session_storage.dart';
 import 'core/supabase/supabase_config.dart';
 import 'core/theme/app_theme.dart';
 
@@ -41,6 +43,11 @@ class _GanaderoBootstrapState extends State<_GanaderoBootstrap> {
       await Supabase.initialize(
         url: SupabaseConfig.url,
         publishableKey: SupabaseConfig.publishableKey,
+        authOptions: FlutterAuthClientOptions(
+          localStorage: SecureSupabaseLocalStorage(
+            FlutterSecureKeyValueStore(const FlutterSecureStorage()),
+          ),
+        ),
       );
       if (!mounted) return;
       _slowTimer?.cancel();

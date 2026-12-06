@@ -67,6 +67,13 @@ void main() {
       expect(money(-9876543), r'-$9.876.543');
     });
 
+    test('money conserva centavos con formato decimal local', () {
+      expect(money(1.23), r'$1,23');
+      expect(money(1234.56), r'$1.234,56');
+      expect(money(-0.25), r'-$0,25');
+      expect(money(999.999), r'$1.000');
+    });
+
     test('oneDecimal usa un decimal', () {
       expect(oneDecimal(12.345), '12.3');
       expect(oneDecimal(7), '7.0');

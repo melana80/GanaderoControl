@@ -1,7 +1,6 @@
-# Supabase Etapa 3
+## Supabase setup
 
-The migration in `migrations/20261202195000_initial_schema.sql` is prepared
-for manual execution. It has **not** been run against Supabase Cloud.
+The base migration in `migrations/20261202195000_initial_schema_public_only.sql` was applied to the empty `puebas` test project on 2026-12-06. Production was not modified. The Storage migration is separate and remains unapplied: the Supabase SQL Editor role cannot alter ownership-managed `storage.objects`; apply it through Supabase CLI or the Storage policy UI.
 
 ## Flutter configuration
 
@@ -10,7 +9,7 @@ for manual execution. It has **not** been run against Supabase Cloud.
 configuration are ignored by `.gitignore`; the `SUPABASE_SECRET_KEY` is never
 copied into Flutter or used by the app.
 
-From `flutter_app`, run:
+From the repository root, run:
 
 ```powershell
 flutter run --dart-define-from-file=supabase.local.json
@@ -25,19 +24,11 @@ Debug to pass the same file.
 The app validates both values at startup. Never use a secret or `service_role`
 key as `SUPABASE_PUBLISHABLE_KEY`.
 
-## Condición de ejecución Cloud
+## Cloud test status
 
-En esta fase no se ha conectado la aplicación a Supabase Cloud ni se ha
-ejecutado la migración. El archivo SQL está preparado para una aplicación
-manual posterior y no se modifica aquí. Hasta validar y aplicar esa migración,
-no se deben probar operaciones reales de animales, producción, vacunas o
-finanzas: dependen de sus tablas PostgreSQL y de RLS. La carga de fotos también
-depende del bucket privado `animal-photos`.
+The base tables, trigger, grants and row-level security migration has been applied to the empty puebas test project. Production was not changed. The Storage bucket and photo policies are still pending because the SQL Editor role cannot change ownership-managed storage.objects; apply the storage migration with Supabase CLI or the Storage policy UI. Two-account RLS integration testing has not been run yet.
 
-No ejecutes la aplicación con credenciales Cloud antes de autorizar esa
-validación y aplicación. Una vez configurada, la app está diseñada para enviar
-solicitudes a Supabase; no ofrece SQLite como respaldo de negocio. El análisis,
-las pruebas unitarias locales y la compilación no requieren conectividad Cloud.
+The application uses Supabase Auth and remote repositories; business data is not saved to SQLite for offline use. Keep supabase.local.json local and never use a secret or service-role key in the Flutter app.
 
 ## Auth, finca y fotografías
 
@@ -64,7 +55,7 @@ del objeto remoto.
    project. Do not run it in a shared project unless every existing Auth user
    and every affected object has been reviewed and explicitly approved.
 2. Open **SQL Editor**, create a new query, and paste the complete contents of
-   `migrations/20261202195000_initial_schema.sql`.
+   `migrations/20261202195000_initial_schema_public_only.sql`.
 3. Review the target project and query, then execute the complete script once
    as one SQL Editor execution. `BEGIN`/`COMMIT` make its DDL and data changes
    transactional; do not split the script across executions or rerun it after
@@ -112,8 +103,7 @@ also require the path format `<finca_id>/<animal_id>/<filename>` and verify
 that the animal belongs to the authenticated user's finca for reads, uploads,
 updates, and deletes.
 
-No Supabase Cloud SQL was executed as part of this change. The SQL should be
-applied manually only after reviewing it in the target project's SQL Editor.
+The base migration was applied to the empty `puebas` test project on 2026-12-06. Production was not modified. The Storage migration remains unapplied and needs the Supabase CLI or Storage policy UI.
 
 ## Execution failure and recovery
 
