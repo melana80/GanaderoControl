@@ -100,6 +100,13 @@ String errorMessage(Object error, String fallback) {
 
 String _authError(String message, String fallback, {String? statusCode}) {
   final normalized = message.toLowerCase();
+  if (statusCode == '429' ||
+      normalized.contains('too many requests') ||
+      normalized.contains('rate limit') ||
+      normalized.contains('over_email_send_rate_limit')) {
+    return 'Se alcanzó el límite temporal de intentos. Espera un momento y '
+        'vuelve a intentarlo.';
+  }
   if (_isExpiredSession(statusCode, normalized)) {
     return 'Sesión expirada. Inicia sesión nuevamente.';
   }

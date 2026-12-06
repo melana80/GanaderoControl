@@ -123,6 +123,23 @@ void main() {
         startsWith('Sesión expirada'),
       );
     });
+
+    test('explica cuando Auth limita temporalmente las solicitudes', () {
+      expect(
+        errorMessage(
+          const AuthFailure('Too many requests'),
+          'No se pudo crear la cuenta.',
+        ),
+        contains('límite temporal'),
+      );
+      expect(
+        errorMessage(
+          const AuthException('Rate limit exceeded', statusCode: '429'),
+          'No se pudo crear la cuenta.',
+        ),
+        contains('límite temporal'),
+      );
+    });
   });
 
   group('AuthController', () {
