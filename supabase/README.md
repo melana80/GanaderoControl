@@ -1,6 +1,6 @@
 ## Supabase setup
 
-The base migration in `migrations/20261202195000_initial_schema_public_only.sql` was applied to the empty `puebas` test project on 2026-12-06. Production was not modified. The Storage migration is separate and remains unapplied: the Supabase SQL Editor role cannot alter ownership-managed `storage.objects`; apply it through Supabase CLI or the Storage policy UI.
+The base migration in `migrations/20261202195000_initial_schema_public_only.sql` was applied to the empty `puebas` test project on 2026-12-06. Production was not modified. The private `animal-photos` bucket and its authenticated owner policy were configured through the Storage UI in `puebas` (10 MB, JPEG/PNG/WebP). The migration file is for fresh environments; do not apply it on `puebas`, where the matching policy already exists.
 
 ## Flutter configuration
 
@@ -26,7 +26,7 @@ key as `SUPABASE_PUBLISHABLE_KEY`.
 
 ## Cloud test status
 
-The base tables, trigger, grants and row-level security migration has been applied to the empty puebas test project. Production was not changed. The Storage bucket and photo policies are still pending because the SQL Editor role cannot change ownership-managed storage.objects; apply the storage migration with Supabase CLI or the Storage policy UI. Two-account RLS integration testing has not been run yet.
+The base tables, trigger, grants and row-level security migration has been applied to the empty puebas test project. Production was not changed. The private animal-photos bucket and authenticated owner policy are configured in the Storage UI. Upload/download behavior and two-account RLS isolation still need end-to-end verification with disposable test accounts.
 
 The application uses Supabase Auth and remote repositories; business data is not saved to SQLite for offline use. Keep supabase.local.json local and never use a secret or service-role key in the Flutter app.
 
@@ -103,7 +103,7 @@ also require the path format `<finca_id>/<animal_id>/<filename>` and verify
 that the animal belongs to the authenticated user's finca for reads, uploads,
 updates, and deletes.
 
-The base migration was applied to the empty `puebas` test project on 2026-12-06. Production was not modified. The Storage migration remains unapplied and needs the Supabase CLI or Storage policy UI.
+The base migration was applied to the empty `puebas` test project on 2026-12-06. Production was not modified. The Storage bucket and policy were installed through the Storage UI in `puebas`; the migration is retained for fresh environments.
 
 ## Execution failure and recovery
 

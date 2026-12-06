@@ -160,7 +160,7 @@ remoto no está confirmada.
 - La migración define acceso limitado para `authenticated` y un bucket privado
   `animal-photos` con políticas por finca/animal.
 - Las tablas y RLS se instalaron en el proyecto de pruebas puebas; la prueba de aislamiento entre dos cuentas está pendiente.
-- El bucket y las políticas de fotos están pendientes. Ver [supabase/README.md](supabase/README.md).
+- El bucket privado y la política RLS de fotos quedaron configurados en `puebas`; falta probar carga/descarga con una sesión de usuario. Ver [`supabase/README.md`](supabase/README.md).
 
 ### Trigger Auth
 La migración define `on_auth_user_created` para que, al registrarse un usuario
